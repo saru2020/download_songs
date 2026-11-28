@@ -34,7 +34,7 @@ All 868 songs need about 9.9 GB at 320 kbps and about 6 GB at the default 192 kb
 Options:
 
 - `--doc PATH`: playlist doc to read (default `playlists.md`)
-- `--out PATH`: library folder (default `library`)
+- `--out PATH`: library folder (default `library`). As in folder names, `: ? * " < > | \` and a trailing dot or space become `#`.
 - `--max-gb N`: size limit in GB (default 10). Decimal GB as in Finder; hard-linked files count once.
 - `--bitrate KBPS`: MP3 bitrate, 128, 192 (default), 256 or 320 (best). Only affects songs downloaded from then on, so to redo the whole library at another bitrate, move `library/` aside first.
 - `--dry-run`: print the plan without downloading or creating anything.
@@ -47,7 +47,7 @@ A full run is slow on purpose: it pauses 5 to 10 seconds between songs to avoid 
 
 [playlists.md](playlists.md) is read like this:
 
-- Every `## heading` becomes a folder in the library, named exactly like the heading.
+- Every `## heading` becomes a folder in the library, named like the heading. Characters that FAT and exFAT drives do not allow, `: ? * " < > | \` and a trailing dot or space, become `#`, so "Moods: Tamil" is saved as `Moods# Tamil`.
 - Every line under it with a playlist link (anything containing `list=<playlist id>`) is downloaded into that folder. A folder can have several playlists; their songs are merged without duplicates.
 - A line starting with a single `# ` ends the downloadable part, so the links under "More Tamil playlists (not downloaded)" are ignored. Move a link under a `##` heading to download it.
 - `###` headings are only labels and do not create folders.

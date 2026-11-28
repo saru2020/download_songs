@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from yt_dlp import YoutubeDL
-from yt_dlp.utils import DownloadError
+from yt_dlp.utils import DownloadError, sanitize_path
 from ytmusicapi import YTMusic
 from ytmusicapi.exceptions import YTMusicError
 
@@ -45,7 +45,8 @@ def read_folders(doc: Path) -> dict[str, list[str]]:
     folder = None
     for line in doc.read_text(encoding='utf-8').splitlines():
         if heading := HEADING.match(line):
-            folder = heading[1]
+            # the folder name yt-dlp writes to, as windowsfilenames turns characters FAT drives reject into '#'
+            folder = sanitize_path(heading[1], force=True)
             folders.setdefault(folder, [])
         elif line.startswith('# '):
             folder = None
@@ -154,7 +155,7 @@ def main() -> None:
     if not args.dry_run and not shutil.which('ffmpeg'):
         sys.exit('ffmpeg not found, install it first (brew install ffmpeg)')
 
-    out = args.out.expanduser().resolve()
+    out = Path(sanitize_path(str(args.out.expanduser().resolve()), force=True))
     cap = int(args.max_gb * GB)
     index_path = out / INDEX_FILE
     index: dict[str, list[str]] = json.loads(index_path.read_text(encoding='utf-8')) if index_path.exists() else {}
