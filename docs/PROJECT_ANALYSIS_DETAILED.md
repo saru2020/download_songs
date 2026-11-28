@@ -113,7 +113,7 @@ Not verified, because they contact YouTube Music or YouTube: `download.py --dry-
 
 There are no tests on `main`, and AGENTS.md says so (line 31). Changes are checked by hand: compile, a dry run, a small real run with two folders sharing a playlist and a 20 MB cap, and `ffprobe` on the result.
 
-PR-PLACEHOLDER(test/offline-tests) adds 28 offline tests that replace YouTube Music and yt-dlp with fakes. They cover the doc parser, track listing, the queue, file names, the size estimate, disk usage, index writes and the main loop, run in under a second without network access, reach 99% of the statements of `download.py`, and catch each of 14 deliberate faults introduced in a scratch copy. PR-PLACEHOLDER(fix/reserved-characters-in-paths) adds three more, which check folder names against yt-dlp's real path code. Still untested: the real conversion, tags and cover, and real YouTube Music replies.
+[#3](https://github.com/saru2020/download_songs/pull/3) adds 28 offline tests that replace YouTube Music and yt-dlp with fakes. They cover the doc parser, track listing, the queue, file names, the size estimate, disk usage, index writes and the main loop, run in under a second without network access, reach 99% of the statements of `download.py`, and catch each of 14 deliberate faults introduced in a scratch copy. [#4](https://github.com/saru2020/download_songs/pull/4) adds three more, which check folder names against yt-dlp's real path code. Still untested: the real conversion, tags and cover, and real YouTube Music replies.
 
 ## Security
 
@@ -130,7 +130,7 @@ A full run is slow on purpose: yt-dlp sleeps 5 to 10 seconds before each downloa
 
 ## Tooling and delivery
 
-There is no `pyproject.toml`, lockfile, linter or formatter configuration, pre-commit configuration, container or CI workflow, and nothing is deployed: `main` at 6c05ed2 has no workflows, and the repository has no deployments, environments, webhooks or Pages site. Commits follow Conventional Commits (AGENTS.md). PR-PLACEHOLDER(ci/add-checks) adds a workflow that installs the requirements, compiles `download.py`, runs `--help` and, once there are tests, runs them, on Python 3.11 and 3.14.
+There is no `pyproject.toml`, lockfile, linter or formatter configuration, pre-commit configuration, container or CI workflow, and nothing is deployed: `main` at 6c05ed2 has no workflows, and the repository has no deployments, environments, webhooks or Pages site. Commits follow Conventional Commits (AGENTS.md). [#2](https://github.com/saru2020/download_songs/pull/2) adds a workflow that installs the requirements, compiles `download.py`, runs `--help` and, once there are tests, runs them, on Python 3.11 and 3.14.
 
 ## Documentation
 
@@ -141,7 +141,7 @@ The README and AGENTS.md are detailed and mostly match the code. Checked against
 - "year" (README, Library layout): yt-dlp writes the YouTube upload date to the date tag (`FFmpegMetadata` reads `upload_date`), not the film's release year.
 - "named exactly like the heading" (README, Choosing playlists): yt-dlp writes `#` for `: ? * " < > | \` and a final dot or space, while `download.py` links duplicates under the raw heading (risk 2 below).
 
-The first three are corrected in the same change as this analysis, the fourth with the fix in PR-PLACEHOLDER(fix/reserved-characters-in-paths). AGENTS.md is not changed; its line 31 ("There is no test suite") goes out of date once the tests are merged (IMP-13).
+The first three are corrected in the same change as this analysis, the fourth with the fix in [#4](https://github.com/saru2020/download_songs/pull/4). AGENTS.md is not changed; its line 31 ("There is no test suite") goes out of date once the tests are merged (IMP-13).
 
 ## Risks and known issues
 

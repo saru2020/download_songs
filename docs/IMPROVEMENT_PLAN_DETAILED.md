@@ -16,7 +16,7 @@ There is no P0 item: no secret, vulnerable project dependency or unsafe pattern 
 - Effort: S. Risk: low; the 14 current headings do not change.
 - Dependencies: none.
 - Acceptance criteria: `tests/test_folder_names.py` passes (on `main` two of its tests fail and the third stops with the `ValueError`); a heading with a colon gives one folder, and a second run downloads and links nothing.
-- Status: Addressed in PR-PLACEHOLDER(fix/reserved-characters-in-paths).
+- Status: Addressed in [#4](https://github.com/saru2020/download_songs/pull/4).
 
 ### IMP-06, P2: Copy where the drive has no hard links
 
@@ -80,7 +80,7 @@ There is no P0 item: no secret, vulnerable project dependency or unsafe pattern 
 - Effort: M. Risk: none; no runtime file changes.
 - Dependencies: none.
 - Acceptance criteria: 28 tests pass on Python 3.11 and 3.14 with the network denied; each of 14 deliberate faults in `download.py` makes at least one test fail.
-- Status: Addressed in PR-PLACEHOLDER(test/offline-tests).
+- Status: Addressed in [#3](https://github.com/saru2020/download_songs/pull/3).
 
 ## Security
 
@@ -92,7 +92,7 @@ There is no P0 item: no secret, vulnerable project dependency or unsafe pattern 
 - Effort: S. Risk: none; no tracked file matches the new patterns.
 - Dependencies: none.
 - Acceptance criteria: `git check-ignore` matches `library-320k/A/x.mp3`, `library-old/.index.json` and `songs/A/x.mp3`, and no tracked file.
-- Status: Addressed in PR-PLACEHOLDER(chore/gitignore-audio-files).
+- Status: Addressed in [#1](https://github.com/saru2020/download_songs/pull/1).
 
 ## Developer experience
 
@@ -104,7 +104,7 @@ There is no P0 item: no secret, vulnerable project dependency or unsafe pattern 
 - Effort: S. Risk: none; the workflow deploys nothing and needs no secrets.
 - Dependencies: none. Because `unittest` exits with status 5 when it finds no tests on Python 3.12 and newer, the test step runs only once `tests/test_*.py` exists, that is with IMP-01 or IMP-03.
 - Acceptance criteria: actionlint passes, and the workflow passes on the branch and with IMP-01 and IMP-03 merged.
-- Status: Addressed in PR-PLACEHOLDER(ci/add-checks).
+- Status: Addressed in [#2](https://github.com/saru2020/download_songs/pull/2).
 
 ### IMP-11, P3: Record a set of versions known to work
 
