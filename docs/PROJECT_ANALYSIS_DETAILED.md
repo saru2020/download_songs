@@ -16,7 +16,7 @@ The repository was created on 2026-11-13 and has two commits from that evening: 
 
 | Component | In use | Latest on 2026-11-28 | End of life |
 |-|-|-|-|
-| Python | the README asks for 3.10 or newer, but the requirements install on 3.11 and newer only; 3.14 on the Mac (AGENTS.md) | 3.15.2; 3.14.10 and 3.11.18 in their lines | 3.10 on 2026-10-01 (passed), 3.11 on 2027-10-31, 3.14 on 2030-10-31 |
+| Python | the README asked for 3.10 or newer until this change, but the requirements install on 3.11 and newer only; 3.14 on the Mac (AGENTS.md) | 3.15.2; 3.14.10 and 3.11.18 in their lines | 3.10 on 2026-10-01 (passed), 3.11 on 2027-10-31, 3.14 on 2030-10-31 |
 | yt-dlp (`yt-dlp[default]`) | `>=2026.10.26` in `requirements.txt`; 2026.10.26 in the Mac's `.venv` (AGENTS.md); 2026.11.23 in a fresh install | 2026.11.23, which needs Python 3.11 or newer | n/a |
 | yt-dlp-ejs (JavaScript challenge solver, through `yt-dlp[default]`) | 0.8.0 | 0.8.0 | n/a |
 | ytmusicapi | `>=1.12.3`; 1.12.3 in the Mac's `.venv`; 1.12.4 in a fresh install | 1.12.4 | n/a |
@@ -130,7 +130,7 @@ A full run is slow on purpose: yt-dlp sleeps 5 to 10 seconds before each downloa
 
 ## Tooling and delivery
 
-There is no `pyproject.toml`, lockfile, linter or formatter configuration, pre-commit configuration, container or CI workflow, and nothing is deployed: the repository has no workflows, deployments, environments, webhooks or Pages site. Commits follow Conventional Commits (AGENTS.md). PR-PLACEHOLDER(ci/add-checks) adds a workflow that installs the requirements, compiles `download.py`, runs `--help` and, once there are tests, runs them, on Python 3.11 and 3.14.
+There is no `pyproject.toml`, lockfile, linter or formatter configuration, pre-commit configuration, container or CI workflow, and nothing is deployed: `main` at 6c05ed2 has no workflows, and the repository has no deployments, environments, webhooks or Pages site. Commits follow Conventional Commits (AGENTS.md). PR-PLACEHOLDER(ci/add-checks) adds a workflow that installs the requirements, compiles `download.py`, runs `--help` and, once there are tests, runs them, on Python 3.11 and 3.14.
 
 ## Documentation
 
@@ -147,7 +147,7 @@ The first three are corrected in the same change as this analysis, the fourth wi
 
 | # | Risk | Severity | Evidence | Plan |
 |-|-|-|-|-|
-| 1 | The README's Python 3.10 fails at `pip install` | Medium | pip on 3.10.20: no yt-dlp 2026.10.26 or newer for Python 3.10 | IMP-02 |
+| 1 | The README asked for Python 3.10, which fails at `pip install` | Medium | pip on 3.10.20: no yt-dlp 2026.10.26 or newer for Python 3.10 | IMP-02 |
 | 2 | A heading or `--out` folder name with `: ? * " < > \| \`, or ending in a dot or space: songs split across two folders, and the next run links every downloaded song again; with `--out`, a `ValueError` after the first download, with the file outside the library | Medium; none of the 14 headings is affected, but 12 playlist titles in `playlists.md` have a colon ("Midnight Romance: Tamil"), and the doc suggests adding a heading for a playlist | offline run with yt-dlp's own path code: `Moods# Tamil` holds the downloads, `Moods: Tamil` the links | IMP-01 |
 | 3 | No tests or CI, and unpinned dependencies that the README says to upgrade after a YouTube change | Medium | AGENTS.md line 31; `requirements.txt` | IMP-03, IMP-04, IMP-11 |
 | 4 | YouTube changes, rate limits (HTTP 403) and its Terms of Service | Medium, inherent | README "Troubleshooting" and "Note"; AGENTS.md "Traps found so far" | keep yt-dlp current |

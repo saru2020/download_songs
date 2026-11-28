@@ -98,7 +98,7 @@ There is no P0 item: no secret, vulnerable project dependency or unsafe pattern 
 
 ### IMP-04, P2: Run the checks in CI
 
-- Problem and evidence: the repository has no workflows, so nothing checks a change.
+- Problem and evidence: `main` at 6c05ed2 has no workflows, so nothing checks a change.
 - Proposed change: a GitHub Actions workflow on pull requests and pushes to `main`, on `ubuntu-24.04` with Python 3.11 (the oldest the required yt-dlp supports) and 3.14: install `requirements.txt`, compile `download.py`, run `--help`, and run the tests once they exist. Read-only token, 10-minute timeout, superseded runs cancelled.
 - Benefit: broken installs and failing tests show up on the pull request.
 - Effort: S. Risk: none; the workflow deploys nothing and needs no secrets.
