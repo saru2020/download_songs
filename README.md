@@ -6,9 +6,14 @@ Downloads curated Tamil hit playlists from YouTube Music as tagged MP3 files, on
 - [download.py](download.py): the downloader. Writes to `library/`.
 - [AGENTS.md](AGENTS.md): handover notes for coding agents (status, how to verify changes, design decisions, known traps).
 
+## Documentation
+
+- [Project analysis](docs/PROJECT_ANALYSIS.md): what the downloader is, how it works, its state and main risks. Detailed version: [PROJECT_ANALYSIS_DETAILED.md](docs/PROJECT_ANALYSIS_DETAILED.md).
+- [Improvement plan](docs/IMPROVEMENT_PLAN.md): prioritised fixes and upgrades, and which pull requests address them. Detailed version: [IMPROVEMENT_PLAN_DETAILED.md](docs/IMPROVEMENT_PLAN_DETAILED.md).
+
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - ffmpeg: `brew install ffmpeg`
 - Node.js 22 or newer, or Deno, on `PATH`. yt-dlp uses it to run YouTube's player JavaScript.
 
@@ -49,7 +54,7 @@ A full run is slow on purpose: it pauses 5 to 10 seconds between songs to avoid 
 
 - Every `## heading` becomes a folder in the library, named exactly like the heading.
 - Every line under it with a playlist link (anything containing `list=<playlist id>`) is downloaded into that folder. A folder can have several playlists; their songs are merged without duplicates.
-- A line starting with a single `# ` ends the downloadable part, so the links under "More Tamil playlists (not downloaded)" are ignored. Move a link under a `##` heading to download it.
+- A line starting with a single `# ` ends the current folder: links after it are ignored until the next `## heading`, so the links under "More Tamil playlists (not downloaded)" are skipped. Move a link under a `##` heading to download it.
 - `###` headings are only labels and do not create folders.
 
 To add a category, add a `## heading` with one or more links and run the downloader again. Songs already downloaded for another folder are hard-linked instead of downloaded again. To drop a category, remove it from the doc and delete its folder yourself.
@@ -67,7 +72,7 @@ library/
 ```
 
 - File names are `<song> - <album>.mp3`, where the album is usually the movie. The album is left out for music videos without one and for singles whose title already contains it. Names come from YouTube Music rather than the raw video titles, are cut to 70 characters and are safe for FAT and exFAT drives.
-- Each MP3 has title, artist, album, year, the YouTube link (as comment) and a square cover image.
+- Each MP3 has title, artist, album, the date the video was uploaded to YouTube (not the film's release year), the YouTube link (as comment) and a square cover image.
 - A song that appears in several folders is stored once and hard-linked into each folder, so it takes no extra space. Copying the library to a phone or USB stick turns the links into real copies, so the copy is bigger than the library on the Mac.
 
 ## How it works
