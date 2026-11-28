@@ -8,7 +8,7 @@ download_songs is a personal command-line tool that downloads curated Tamil hit 
 
 It is one Python script, [download.py](../download.py). ytmusicapi lists the playlists with clean titles, artists and albums; yt-dlp downloads the audio and, with ffmpeg, converts it to MP3 with tags and a cover. A song in several folders is stored once and hard-linked, and `library/.index.json` makes runs resumable.
 
-The script installs, compiles and starts on Python 3.11 and 3.14. There are no tests, no CI and no licence. The top three risks:
+The script installs, compiles and starts on Python 3.11 and 3.14. There are no tests, CI or licence at 6c05ed2. The top three risks:
 
 1. Setup fails on Python 3.10, the minimum the README gave until this change: the required yt-dlp installs only on 3.11 or newer.
 2. A heading or `--out` folder name containing `: ? * " < > | \`, or ending in a dot or space, splits a folder in two or stops the run after the first download.
