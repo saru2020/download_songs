@@ -88,6 +88,14 @@ library/
 - "could not load playlist": YouTube Music removed or replaced that playlist. Find a replacement as described in [AGENTS.md](AGENTS.md#finding-more-playlists).
 - With `--out` on an exFAT or FAT drive the run fails at the first duplicate, because those file systems have no hard links. Download to the Mac and copy the library over instead.
 
+## Tests
+
+```sh
+.venv/bin/python -m unittest
+```
+
+Run it from the project folder. The tests replace YouTube Music and yt-dlp with fakes, so they download nothing and need no network, ffmpeg or Node.js.
+
 ## Note
 
 Meant for personal use. Downloading from YouTube is against its Terms of Service.
